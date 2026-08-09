@@ -1,13 +1,15 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.SortedMap;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static String[] accountholdername = new String[5];
-    static double[] bankbalance = new double[5];
-    static int[] accountNumber = new int[5];
-    static int numberOfAccounts = 0;
+
+    static ArrayList<String> accountholdername =new ArrayList<>();
+    static ArrayList<Double> bankbalance= new ArrayList<>();
+    static ArrayList<Integer>accountNumber =new ArrayList<>() ;
+//    static int numberOfAccounts = 0;
 
     public static void main(String[] args) {
         mainMenu();
@@ -55,59 +57,60 @@ public class Main {
 
     static void createAccount() {
         Scanner input = new Scanner(System.in);
-        if (numberOfAccounts >= accountholdername.length) {
-            System.out.println("You Cannot Create A Account Now");
-        } else {
 
 
             System.out.println("Please Enter Your Name");
-            accountholdername[numberOfAccounts] = input.next();
+            accountholdername.add(input.next());
+
 
             System.out.println("Enter Your Initial Balance");
-
-            bankbalance[numberOfAccounts] = input.nextDouble();
+            bankbalance.add(input.nextDouble());
 
             System.out.println("Enter your accountNumber ");
-            accountNumber[numberOfAccounts] = input.nextInt();
+            accountNumber.add(input.nextInt());
 
             System.out.println("======================");
             System.out.println("Your account is created successfully");
             System.out.println("======================");
 
-            numberOfAccounts = numberOfAccounts + 1;
+
 
 
         }
-    }
+
 
     static void depsoitMoney() {
         Scanner input = new Scanner(System.in);
 
 
-        if (numberOfAccounts == 0) {
+        if (accountholdername.size()<=0) {
             System.out.println("Create An account first ");
-        } else {
+        }
+        else {
             System.out.println("Give Your Account number");
             int userAccountNumber = input.nextInt();
             int accountfound = -1;
-            for (int i = 0; i < numberOfAccounts ; i++) {
-                if (accountNumber[i] == userAccountNumber) {
+            for (int i = 0; i <accountNumber.size() ; i++) {
+                if (accountNumber.get(i) == userAccountNumber) {
                     accountfound = i;
+                    break;
                 }
             }
             if (accountfound == -1) {
                 System.out.println("Invalid Number");
                 return;
             }
-
             System.out.println("Enter the amount of Money you want to Deposit");
-            int deposit = input.nextInt();
+            double deposit = input.nextDouble();
             if (deposit <= 0) {
                 System.out.println("Invalid Number");
-            } else {
-                bankbalance[accountfound] = bankbalance[accountfound] + deposit;
+            }
+            else {
+                deposit = bankbalance.get(accountfound) + deposit;
+                bankbalance.set(accountfound, deposit);
+//                System.out.println(bankbalance.get(accountfound));
                 System.out.println("======YOUR  MONEY IS DEPOSIT SUCCESSFULLY=====");
-                System.out.println("Updated bankBalace is = $" + bankbalance[accountfound]);
+                System.out.println("Updated bankBalace is = $" + bankbalance.get(accountfound));
             }
 
         }
@@ -117,16 +120,17 @@ public class Main {
     static void withDrawMoney() {
 
         Scanner input = new Scanner(System.in);
-        if (numberOfAccounts == 0) {
+        if (accountholdername.size()<=0) {
 
             System.out.println("Create an Account First");
         } else {
             System.out.println("Enter Your Account Number");
             int useraccountnumber = input.nextInt();
             int accountfound = -1;
-            for (int i = 0; i < numberOfAccounts ; i++) {
-                if (accountNumber[i] == useraccountnumber) {
+            for (int i = 0; i < accountNumber.size(); i++) {
+                if (accountNumber.get(i) == useraccountnumber) {
                     accountfound = i;
+                    break;
                 }
             }
             if (accountfound == -1) {
@@ -134,16 +138,18 @@ public class Main {
                 return;
             }
             System.out.println("Enter the Amount of Money You want to withDraw");
-            int withDraw = input.nextInt();
+            double withDraw = input.nextDouble();
             if (withDraw <= 0) {
                 System.out.println("Invalid Input ");
             } else {
-                if (withDraw > bankbalance[accountfound]) {
+                if (withDraw > bankbalance.get(accountfound)) {
                     System.out.println("Insufficient BankBalance");
                 } else {
-                    bankbalance[accountfound] = bankbalance[accountfound] - withDraw;
+                    withDraw = bankbalance.get(accountfound) - withDraw;
+                    bankbalance.set(accountfound, withDraw);
+
                     System.out.println("========MONEY WITHDRAWN SUCCESSFULLY==========");
-                    System.out.println("Your remaining bankBalance is= $" + bankbalance[accountfound]);
+                    System.out.println("Your remaining bankBalance is= $" + bankbalance.get(accountfound));
                     System.out.println("=======================");
                 }
             }
@@ -156,15 +162,16 @@ public class Main {
     static void checkBankBalance() {
 
         Scanner input = new Scanner(System.in);
-        if (numberOfAccounts == 0) {
+        if (accountholdername.size()<=0) {
             System.out.println("Create a Account First ");
         } else {
             System.out.println("Enter Your Account Number");
             int useraccountnumber = input.nextInt();
             int accountfound = -1;
-            for (int i = 0; i < numberOfAccounts ; i++) {
-                if (accountNumber[i] == useraccountnumber) {
+            for (int i = 0; i <accountNumber.size(); i++) {
+                if (accountNumber.get(i) == useraccountnumber) {
                     accountfound = i;
+                    break;
                 }
             }
             if (accountfound == -1) {
@@ -172,7 +179,7 @@ public class Main {
                 return;
             }
             System.out.println("==========================");
-            System.out.println("Your Current BankBalance is= $" + bankbalance[accountfound]);
+            System.out.println("Your Current BankBalance is= $" + bankbalance.get(accountfound));
             System.out.println("===========================");
         }
 
@@ -182,15 +189,16 @@ public class Main {
     static void accountDetails() {
         Scanner input = new Scanner(System.in);
 
-        if (numberOfAccounts == 0) {
+        if (accountholdername.size()<= 0) {
             System.out.println("Create a Account First ");
         } else {
             System.out.println("Enter Your Account Number");
             int useraccountnumber = input.nextInt();
             int accountfound = -1;
-            for (int i = 0; i <  numberOfAccounts ; i++) {
-                if (accountNumber[i] == useraccountnumber) {
+            for (int i = 0; i < accountNumber.size(); i++) {
+                if (accountNumber.get(i) == useraccountnumber) {
                     accountfound = i;
+                    break;
                 }
             }
             if (accountfound == -1) {
@@ -201,9 +209,9 @@ public class Main {
             System.out.println("=========================");
             System.out.println("===========ACCOUNT__DETAILS============");
             System.out.println("========================");
-            System.out.println("OWNER OF THE ACCOUNT "+ accountholdername[accountfound]);
-            System.out.println("CURRENT BANK BALANCE = $"+ bankbalance[accountfound]);
-            System.out.println("ACCOUNT NUMBER "+ accountNumber[accountfound]);
+            System.out.println("OWNER OF THE ACCOUNT "+ accountholdername.get(accountfound));
+            System.out.println("CURRENT BANK BALANCE = $"+ bankbalance.get(accountfound));
+            System.out.println("ACCOUNT NUMBER "+ accountNumber.get(accountfound));
             System.out.println("ACCOUNT STATUS ACTIVE");
         }
 
