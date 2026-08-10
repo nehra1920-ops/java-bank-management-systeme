@@ -1,74 +1,77 @@
-# 🏦 Bank Management System (Java)
+# 🏦 Bank Management System — V3
 
-A simple console-based Bank Management System built using Java. This project was created to practice Java fundamentals such as methods, loops, conditions, switch statements, variables, and user input.
+A console-based **Bank Management System built in Java** to practice core Java programming, Arrays, ArrayLists, loops, methods, conditional logic, and basic data management.
 
-## 🚀 Features
+This project is being developed progressively as I learn Java and DSA concepts, with new features added in each version.
 
-- Create a bank account
+---
+
+## 🚀 Version 3 Features
+
+### 👤 Account Management
+- Create a new bank account
+- Store account holder name
+- Store account number
+- Set account PIN
+- Set initial account balance
+- Search accounts using account number
+
+### 🔐 PIN Authentication
+- PIN verification before accessing account transactions
+- Prevents unauthorized access to account operations
+- Supports PIN validation for account-specific actions
+
+### 💰 Banking Operations
 - Deposit money
 - Withdraw money
-- Check current bank balance
-- View account details
-- Menu-driven console interface
-- Input validation for account creation and withdrawals
+- Check current balance
+- Validate invalid deposit/withdrawal amounts
+- Prevent withdrawals when the balance is insufficient
 
-## 🛠️ Technologies Used
+### 📜 Transaction History
+- Maintain transaction history separately for each account
+- Record deposits
+- Record withdrawals
+- Display previous transactions for the logged-in account
 
-- Java
-- IntelliJ IDEA
-- Git
-- GitHub
+### 💸 Money Transfer
+- Transfer money between two existing accounts
+- Verify sender account
+- Verify receiver account
+- Check available sender balance
+- Deduct money from sender
+- Add money to receiver
+- Record the transfer in transaction history
 
-## 📚 Java Concepts Practiced
+---
 
-- Variables
+## 🛠️ Technologies & Concepts
+
+- ☕ Java
+- `ArrayList`
+- `ArrayList<ArrayList<String>>`
+- `for` loops
+- `if / else`
 - Methods
-- Scanner Class
-- if-else Statements
-- switch Statement
-- while Loop
-- User Input Handling
-- Static Variables
-- Basic Program Flow
+- Variables and data types
+- Array indexing
+- Searching through ArrayLists
+- `get()`
+- `add()`
+- `set()`
+- Basic input validation
 
-## ▶️ How to Run
+---
 
-1. Clone this repository.
-2. Open the project in IntelliJ IDEA (or any Java IDE).
-3. Run the `Main.java` file.
-4. Use the console menu to interact with the program.
+## 📂 Current Data Structure
 
-## 📋 Menu
+The project currently uses separate ArrayLists to manage account information.
 
-```
------ BANK MANAGEMENT SYSTEM -----
-
-1. Create Account
-2. Deposit Money
-3. Withdraw Money
-4. Check Bank Balance
-5. Account Details
-6. Exit
-```
-
-## 📌 Current Limitations
-
-- Supports only one bank account.
-- Data is not saved after the program closes.
-- Uses console input/output only.
-- Transaction history is not stored.
-
-## 🔮 Future Improvements
-
-- Support multiple accounts using Arrays and ArrayList.
-- Store transaction history.
-- Save account data using file handling.
-- Convert the project to Object-Oriented Programming (OOP).
-- Add PIN authentication.
-- Improve the console interface.
-
-## 👨‍💻 Author
-
-**Shrey**
-
-This project is part of my Java learning journey and is one of my first console-based Java projects.
+```text
+Account Index
+     │
+     ├── Account Holder Name
+     ├── Account Number
+     ├── PIN
+     ├── Bank Balance
+     └── Transaction History
