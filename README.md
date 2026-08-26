@@ -1,77 +1,75 @@
-# 🏦 Bank Management System — V3
+# 🏦 Java Bank Management System
 
-A console-based **Bank Management System built in Java** to practice core Java programming, Arrays, ArrayLists, loops, methods, conditional logic, and basic data management.
+A console-based Bank Management System built with Java to practice and apply Object-Oriented Programming concepts through a real-world project.
 
-This project is being developed progressively as I learn Java and DSA concepts, with new features added in each version.
+The project is being developed incrementally, with the goal of evolving a basic banking application into a well-structured and maintainable OOP project.
 
 ---
 
-## 🚀 Version 3 Features
+## 🚧 Project Status
+
+**Currently in active development**
+
+The core banking workflow is functional. Advanced OOP concepts, validation, testing, and further architectural improvements are being implemented progressively.
+
+---
+
+## ✨ Features
 
 ### 👤 Account Management
+
 - Create a new bank account
 - Store account holder name
-- Store account number
+- Assign account number
 - Set account PIN
 - Set initial account balance
-- Search accounts using account number
 
-### 🔐 PIN Authentication
-- PIN verification before accessing account transactions
-- Prevents unauthorized access to account operations
-- Supports PIN validation for account-specific actions
+### 🔐 Authentication
 
-### 💰 Banking Operations
+- Account number based login
+- PIN verification
+- Login and logout flow
+- Invalid account and PIN handling
+
+### 💳 Banking Operations
+
+- Check account balance
 - Deposit money
 - Withdraw money
-- Check current balance
-- Validate invalid deposit/withdrawal amounts
-- Prevent withdrawals when the balance is insufficient
+- Transfer money between accounts
 
-### 📜 Transaction History
-- Maintain transaction history separately for each account
+### 📊 Transaction Management
+
 - Record deposits
 - Record withdrawals
-- Display previous transactions for the logged-in account
+- Record transfers
+- Store transaction amount
+- Store transaction type
+- Store transaction description
+- Automatically record transaction date and time
+- View transaction history
 
-### 💸 Money Transfer
-- Transfer money between two existing accounts
-- Verify sender account
-- Verify receiver account
-- Check available sender balance
-- Deduct money from sender
-- Add money to receiver
-- Record the transfer in transaction history
+### 🖥️ Application Flow
 
----
-
-## 🛠️ Technologies & Concepts
-
-- ☕ Java
-- `ArrayList`
-- `ArrayList<ArrayList<String>>`
-- `for` loops
-- `if / else`
-- Methods
-- Variables and data types
-- Array indexing
-- Searching through ArrayLists
-- `get()`
-- `add()`
-- `set()`
-- Basic input validation
+- Main menu
+- Account creation
+- Login
+- Banking menu
+- Multiple operations during a login session
+- Logout
+- Exit application
 
 ---
 
-## 📂 Current Data Structure
+## 🧠 OOP Concepts Currently Used
 
-The project currently uses separate ArrayLists to manage account information.
+This project is being developed specifically to apply Object-Oriented Programming concepts in a practical environment.
 
-```text
-Account Index
-     │
-     ├── Account Holder Name
-     ├── Account Number
-     ├── PIN
-     ├── Bank Balance
-     └── Transaction History
+### Encapsulation
+
+Account information such as balance, account number, and PIN is kept private and controlled through methods.
+
+```java
+private double bankBalance;
+private int accountNumber;
+private long pin;
