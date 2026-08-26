@@ -1,380 +1,304 @@
+
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.SortedMap;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-
-//    static ArrayList<String> accountholdername =new ArrayList<>();
-//    static ArrayList<Double> bankbalance= new ArrayList<>();
-//    static ArrayList<Integer>accountNumber =new ArrayList<>() ;
-//    static ArrayList<Integer> pin = new ArrayList<>();
-//    static ArrayList<ArrayList<String>> transactionHistory = new ArrayList<>();
-
-
     public static void main(String[] args) {
-//        main.menu();
-        Bank account1 = new Bank();
-        account1.createAccount("shrey",1000.0, 101, 101);
-        System.out.println(account1);
-        Bank account2 = new Bank();
-        account1.createAccount("shreya",10000.0, 102, 102);
-        System.out.println(account2);
-        Account found = account1.findAccount(101);
-        if (found != null){
-            System.out.println("account found");
+
+        Scanner input = new Scanner(System.in);
+
+        Bank bank = new Bank();
+
+        boolean running = true;
+
+        while (running) {
+
+            System.out.println();
+            System.out.println("==================================================");
+            System.out.println("              WELCOME TO BANK SYSTEM");
+            System.out.println("==================================================");
+            System.out.println();
+            System.out.println("1. CREATE ACCOUNT");
+            System.out.println("2. LOGIN");
+            System.out.println("3. EXIT");
+            System.out.println();
+            System.out.print("Enter your choice: ");
+
+            int option = input.nextInt();
+
+            switch (option) {
+
+                case 1:
+
+                    System.out.println();
+                    System.out.println("==================================================");
+                    System.out.println("                CREATE ACCOUNT");
+                    System.out.println("==================================================");
+                    System.out.println();
+
+                    System.out.print("Enter your name: ");
+                    String name = input.next();
+
+                    System.out.print("Enter your Starting bankBalance: ");
+                    double bankBalnce = input.nextDouble();
+
+                    System.out.print("Enter your account number: ");
+                    int initialAccountNumber = input.nextInt();
+
+                    System.out.print("Enter your Pin: ");
+                    long initialPin = input.nextLong();
+
+                    bank.createAccount(
+                            name,
+                            bankBalnce,
+                            initialAccountNumber,
+                            initialPin
+                    );
+
+                    System.out.println();
+                    System.out.println("==================================================");
+                    System.out.println("       YOUR ACCOUNT IS CREATED SUCCESSFULLY");
+                    System.out.println("==================================================");
+                    System.out.println();
+                    System.out.println("       PLEASE NOW LOGIN TO YOUR ACCOUNT");
+                    System.out.println();
+
+                    break;
+
+
+                case 2:
+
+                    System.out.println();
+                    System.out.println("==================================================");
+                    System.out.println("                    LOGIN");
+                    System.out.println("==================================================");
+                    System.out.println();
+
+                    System.out.print("Enter your Account number: ");
+                    int accountNumber = input.nextInt();
+
+                    Account loggedInAccount = bank.findAccount(accountNumber);
+
+                    if (loggedInAccount == null) {
+
+                        System.out.println();
+                        System.out.println("------------------------------------------");
+                        System.out.println("       INVALID ACCOUNT NUMBER");
+                        System.out.println("------------------------------------------");
+
+                    } else {
+
+                        System.out.print("Enter your pin: ");
+                        long accountPin = input.nextLong();
+
+                        boolean authentification =
+                                loggedInAccount.verifyPin(accountPin);
+
+                        if (authentification) {
+
+                            System.out.println();
+                            System.out.println("==================================================");
+                            System.out.println("                LOGIN SUCCESSFUL");
+                            System.out.println("==================================================");
+
+                            boolean loggedIn = true;
+
+                            while (loggedIn) {
+
+                                System.out.println();
+                                System.out.println("==================================================");
+                                System.out.println("                 BANKING MENU");
+                                System.out.println("==================================================");
+                                System.out.println();
+                                System.out.println("1. CHECK BANK BALANCE");
+                                System.out.println("2. DEPOSIT MONEY");
+                                System.out.println("3. WITHDRAW MONEY");
+                                System.out.println("4. TRANSFER MONEY");
+                                System.out.println("5. TRANSACTION HISTORY");
+                                System.out.println("6. LOGOUT");
+                                System.out.println();
+                                System.out.print("Enter your choice: ");
+
+                                int Options = input.nextInt();
+
+                                switch (Options) {
+
+                                    case 1 -> {
+
+                                        System.out.println();
+                                        System.out.println("------------------------------------------");
+                                        System.out.println("              ACCOUNT BALANCE");
+                                        System.out.println("------------------------------------------");
+
+                                        System.out.println(
+                                                "Your Bank Balance: "
+                                                        + loggedInAccount.checkBalance()
+                                        );
+
+                                        System.out.println("------------------------------------------");
+                                    }
+
+
+                                    case 2 -> {
+
+                                        System.out.println();
+                                        System.out.println("------------------------------------------");
+                                        System.out.println("                DEPOSIT");
+                                        System.out.println("------------------------------------------");
+
+                                        System.out.print(
+                                                "Please Enter Deposit Amount: "
+                                        );
+
+                                        double amount = input.nextDouble();
+
+                                        loggedInAccount.deposit(amount);
+
+                                        System.out.println("------------------------------------------");
+                                    }
+
+
+                                    case 3 -> {
+
+                                        System.out.println();
+                                        System.out.println("------------------------------------------");
+                                        System.out.println("               WITHDRAWAL");
+                                        System.out.println("------------------------------------------");
+
+                                        System.out.print(
+                                                "Please Enter Withdrawal Amount: "
+                                        );
+
+                                        double amount1 = input.nextDouble();
+
+                                        loggedInAccount.withDrawl(amount1);
+
+                                        System.out.println("------------------------------------------");
+                                    }
+
+
+                                    case 4 -> {
+
+                                        System.out.println();
+                                        System.out.println("------------------------------------------");
+                                        System.out.println("              MONEY TRANSFER");
+                                        System.out.println("------------------------------------------");
+
+                                        int accountNumber1 =
+                                                loggedInAccount.getAccountNumber();
+
+                                        System.out.print(
+                                                "Enter the receiver account number: "
+                                        );
+
+                                        int accountNumber2 = input.nextInt();
+
+                                        System.out.print(
+                                                "Enter the amount you want to transfer: "
+                                        );
+
+                                        double amount2 = input.nextDouble();
+
+                                        bank.transferMoney(
+                                                accountNumber1,
+                                                accountNumber2,
+                                                amount2
+                                        );
+
+                                        System.out.println("------------------------------------------");
+                                    }
+
+
+                                    case 5 -> {
+
+                                        System.out.println();
+                                        System.out.println("==================================================");
+                                        System.out.println("              TRANSACTION HISTORY");
+                                        System.out.println("==================================================");
+                                        System.out.println();
+
+                                        ArrayList<Transaction> history =
+                                                loggedInAccount.getTransactionHistory();
+
+                                        if (history.isEmpty()) {
+
+                                            System.out.println(
+                                                    "No transactions found."
+                                            );
+
+                                        } else {
+
+                                            for (int i = 0;
+                                                 i < history.size();
+                                                 i++) {
+
+                                                Transaction transaction =
+                                                        history.get(i);
+
+                                                System.out.println(transaction);
+                                                System.out.println();
+                                            }
+                                        }
+
+                                        System.out.println(
+                                                "=================================================="
+                                        );
+                                    }
+
+
+                                    case 6 -> {
+
+                                        System.out.println();
+                                        System.out.println("==================================================");
+                                        System.out.println("          YOU ARE LOGGED OUT OF YOUR ACCOUNT");
+                                        System.out.println("==================================================");
+                                        System.out.println();
+
+                                        loggedIn = false;
+                                    }
+
+
+                                    default ->
+                                            System.out.println(
+                                                    "Invalid Option"
+                                            );
+                                }
+                            }
+
+                        } else {
+
+                            System.out.println();
+                            System.out.println("------------------------------------------");
+                            System.out.println("              LOGIN FAILED");
+                            System.out.println("------------------------------------------");
+                        }
+                    }
+
+                    break;
+
+
+                case 3:
+
+                    System.out.println();
+                    System.out.println("==================================================");
+                    System.out.println("        THANK YOU FOR USING OUR BANK");
+                    System.out.println("              HAVE A GOOD DAY");
+                    System.out.println("==================================================");
+
+                    running = false;
+
+                    break;
+
+
+                default:
+
+                    System.out.println();
+                    System.out.println("------------------------------------------");
+                    System.out.println("             INVALID OPTION");
+                    System.out.println("------------------------------------------");
+            }
         }
-        else {
-            System.out.println("Account doesn't found");
-        }
 
-
-
+        input.close();
     }
 }
-//
-//    static void mainMenu() {
-//        boolean running = true;
-//        while (running) {
-//
-//
-//            System.out.println("-----BANK MANAGEMENT SYSTEM-----");
-//            System.out.println("1.Create Account ");
-//            System.out.println("2.Depsoit Money");
-//            System.out.println("3.Withdraw Money");
-//            System.out.println("4.Check Your BankBalance");
-//            System.out.println("5.Check Account Details");
-//            System.out.println("6.Transaction History");
-//            System.out.println("7.Tranfer Money");
-//            System.out.println("8.EXIT");
-//            Scanner input = new Scanner(System.in);
-//            System.out.println("Please Select Your Choice");
-//            if (!input.hasNextInt()) {
-//                System.out.println("Invalid input");
-//                input.next();
-//            } else {
-//                int options = input.nextInt();
-//
-//
-//                switch (options) {
-//                    case 1 -> createAccount();
-//                    case 2 -> depsoitMoney();
-//                    case 3 -> withDrawMoney();
-//                    case 4 -> checkBankBalance();
-//                    case 5 -> accountDetails();
-//                    case 6 -> transactionHistory();
-//                    case 7 -> transferMoney();
-//                    case 8 -> {
-//                        System.out.println("Thanks for  using our system !");
-//                        running = false;
-//                    }
-//                    default -> System.out.println("Invalid Option");
-//
-//                }
-//            }
-//
-//        }
-//    }
-//
-//    static void createAccount() {
-//        Scanner input = new Scanner(System.in);
-//
-//
-//            System.out.println("Please Enter Your Name");
-//            accountholdername.add(input.next());
-//
-//
-//            System.out.println("Enter Your Initial Balance");
-//            bankbalance.add(input.nextDouble());
-//
-//            System.out.println("Enter your accountNumber ");
-//            accountNumber.add(input.nextInt());
-//            System.out.println("Enter your accountPIN");
-//            pin.add(input.nextInt());
-//
-//            transactionHistory.add(new ArrayList<>());
-//
-//
-//            System.out.println("======================");
-//            System.out.println("Your account is created successfully");
-//            System.out.println("======================");
-//
-//
-//
-//        }
-//
-//
-//    static void depsoitMoney() {
-//        Scanner input = new Scanner(System.in);
-//
-//
-//        if (accountholdername.size() <= 0) {
-//            System.out.println("Create An account first ");
-//        } else {
-//            System.out.println("Give Your Account number");
-//            int userAccountNumber = input.nextInt();
-//            int accountfound = -1;
-//            for (int i = 0; i < accountNumber.size(); i++) {
-//                if (accountNumber.get(i) == userAccountNumber) {
-//                    accountfound = i;
-//                    break;
-//                }
-//            }
-//            if (accountfound == -1) {
-//                System.out.println("Invalid Number");
-//                return;
-//            }
-//            System.out.println("Enter your PIN please: ");
-//            int userPin = input.nextInt();
-//            if(pin.get(accountfound)==userPin) {
-//
-//                System.out.println("Enter the amount of Money you want to Deposit");
-//                double deposit = input.nextDouble();
-//                if (deposit <= 0) {
-//                    System.out.println("Invalid Number");
-//                } else {
-//                    deposit = bankbalance.get(accountfound) + deposit;
-//                    bankbalance.set(accountfound, deposit);
-//                transactionHistory.get(accountfound).add("depsoit = $"+ deposit);
-//                    System.out.println("======YOUR  MONEY IS DEPOSIT SUCCESSFULLY=====");
-//                    System.out.println("Updated bankBalace is = $" + bankbalance.get(accountfound));
-//
-//                }
-//            }
-//            else {
-//                System.out.println("WRONG PIN");
-//            }
-//
-//            }
-//
-//        }
-//
-//
-//    static void withDrawMoney() {
-//
-//        Scanner input = new Scanner(System.in);
-//        if (accountholdername.size()<=0) {
-//
-//            System.out.println("Create an Account First");
-//        } else {
-//            System.out.println("Enter Your Account Number");
-//            int useraccountnumber = input.nextInt();
-//            int accountfound = -1;
-//            for (int i = 0; i < accountNumber.size(); i++) {
-//                if (accountNumber.get(i) == useraccountnumber) {
-//                    accountfound = i;
-//                    break;
-//                }
-//            }
-//            if (accountfound == -1) {
-//                System.out.println("Invalid Account number");
-//                return;
-//            }
-//            System.out.println("Enter your PIN please: ");
-//            int userPin = input.nextInt();
-//            if(pin.get(accountfound)==userPin) {
-//            System.out.println("Enter the Amount of Money You want to withDraw");
-//            double withDraw = input.nextDouble();
-//            if (withDraw <= 0) {
-//                System.out.println("Invalid Input ");
-//            } else {
-//                if (withDraw > bankbalance.get(accountfound)) {
-//                    System.out.println("Insufficient BankBalance");
-//                } else {
-//                    withDraw = bankbalance.get(accountfound) - withDraw;
-//                    bankbalance.set(accountfound, withDraw);
-//                    transactionHistory.get(accountfound).add("withDraw = $" + withDraw);
-//
-//                    System.out.println("========MONEY WITHDRAWN SUCCESSFULLY==========");
-//                    System.out.println("Your remaining bankBalance is= $" + bankbalance.get(accountfound));
-//                    System.out.println("=======================");
-//                }
-//            }
-//
-//        }
-//            else {
-//                System.out.println("Wrong Pin");
-//            }
-//        }
-//
-//
-//
-//    }
-//
-//    static void checkBankBalance() {
-//
-//        Scanner input = new Scanner(System.in);
-//        if (accountholdername.size()<=0) {
-//            System.out.println("Create a Account First ");
-//        } else {
-//            System.out.println("Enter Your Account Number");
-//            int useraccountnumber = input.nextInt();
-//            int accountfound = -1;
-//            for (int i = 0; i < accountNumber.size(); i++) {
-//                if (accountNumber.get(i) == useraccountnumber) {
-//                    accountfound = i;
-//                    break;
-//                }
-//            }
-//            if (accountfound == -1) {
-//                System.out.println("Invalid Account number");
-//                return;
-//            }
-//            System.out.println("Enter your PIN please: ");
-//            int userPin = input.nextInt();
-//            if (pin.get(accountfound) == userPin) {
-//                System.out.println("==========================");
-//                System.out.println("Your Current BankBalance is= $" + bankbalance.get(accountfound));
-//                System.out.println("===========================");
-//            }
-//            else {
-//                System.out.println("Wrong Pin");
-//            }
-//
-//        }
-//
-//    }
-//
-//    static void accountDetails() {
-//        Scanner input = new Scanner(System.in);
-//
-//        if (accountholdername.size()<= 0) {
-//            System.out.println("Create a Account First ");
-//        } else {
-//            System.out.println("Enter Your Account Number");
-//            int useraccountnumber = input.nextInt();
-//            int accountfound = -1;
-//            for (int i = 0; i < accountNumber.size(); i++) {
-//                if (accountNumber.get(i) == useraccountnumber) {
-//                    accountfound = i;
-//                    break;
-//                }
-//            }
-//            if (accountfound == -1) {
-//                System.out.println("Invalid Account number");
-//                return;
-//
-//            }
-//            System.out.println("Enter your PIN please: ");
-//            int userPin = input.nextInt();
-//            if (pin.get(accountfound) == userPin) {
-//                System.out.println("=========================");
-//                System.out.println("===========ACCOUNT__DETAILS============");
-//                System.out.println("========================");
-//                System.out.println("OWNER OF THE ACCOUNT " + accountholdername.get(accountfound));
-//                System.out.println("CURRENT BANK BALANCE = $" + bankbalance.get(accountfound));
-//                System.out.println("ACCOUNT NUMBER " + accountNumber.get(accountfound));
-//                System.out.println("ACCOUNT STATUS ACTIVE");
-//            }
-//            else {
-//                System.out.println("wrong pin");
-//            }
-//        }
-//
-//
-//        }
-//        static void transactionHistory(){
-//            Scanner input = new Scanner(System.in);
-//        if(accountholdername.size()<=0){
-//            System.out.println("Create a Account first");
-//        }
-//        else {
-//            System.out.println("Enter your Account Number ");
-//            int userinput = input.nextInt();
-//            int accountfound = -1;
-//            for (int i = 0; i < accountNumber.size(); i++) {
-//                if(accountNumber.get(i)==userinput){
-//                    accountfound = i;
-//                    break;
-//                }
-//            }
-//            if (accountfound == -1){
-//                System.out.println("Invalid Account Number");
-//            }
-//            System.out.println("Enter your PIn");
-//            int userPin = input.nextInt();
-//            if (pin.get(accountfound) == userPin){
-//                for (int i = 0; i < transactionHistory.get(accountfound).size(); i++) {
-//                }
-//                System.out.println(transactionHistory.get(accountfound));
-//
-//            }
-//            else {
-//                System.out.println("WRONG PIN");
-//            }
-//
-//        }
-//
-//        }
-//        static void transferMoney() {
-//            Scanner input = new Scanner(System.in);
-//            if (accountholdername.size() <= 0) {
-//                System.out.println("Make a Account First");
-//            } else {
-//                System.out.println("Enter Your Account Number");
-//                int userInput = input.nextInt();
-//                int accountfound = -1;
-//                for (int i = 0; i < accountNumber.size(); i++) {
-//                    if (accountNumber.get(i) == userInput) {
-//                        accountfound = i;
-//                    }
-//
-//                }
-//                if (accountfound == -1) {
-//                    System.out.println("Wrong Account number");
-//                }
-//                System.out.println("Enter your Account Pin: ");
-//                int userPin = input.nextInt();
-//                if(pin.get(accountfound) == userPin) {
-//                    System.out.println("Enter the Account in which you have to send Money: ");
-//                    int inputgiven = input.nextInt();
-//                    int accountgets = -1;
-//                    for (int i = 0; i < accountNumber.size(); i++) {
-//                        if (accountNumber.get(i) == inputgiven) {
-//                            accountgets = i;
-//                        }
-//
-//                    }
-//                    if (accountgets == -1) {
-//                        System.out.println("Invalid account number");
-//                    }
-//                    System.out.println("Enter the amount of Money you want to send: ");
-//                    int send = input.nextInt();
-//                    if (send <= 0) {
-//                        System.out.println("This is  not valid");
-//                    }
-//                    else {
-//
-//                        if (bankbalance.get(accountfound) > send) {
-//                            bankbalance.set(accountgets, bankbalance.get(accountgets) + send);
-//                            System.out.println("Money is Successfully sent ");
-//                            bankbalance.set(accountfound, bankbalance.get(accountfound) - send);
-//                            System.out.println("your current bank balance is: "+ bankbalance.get(accountfound));
-//                            transactionHistory.get(accountfound).add("Money Tranfered: $"+ send);
-//                        } else {
-//                            System.out.println("Not sufficient BankBalance");
-//                        }
-//
-//
-//                    }
-//
-//
-//                }
-//                else
-//                {
-//                    System.out.println("Wrong Pin");
-//                }
-//
-//            }
-//
-//
-//            }
-//
-//        }
-//
-//
-//
-//
-//
-//

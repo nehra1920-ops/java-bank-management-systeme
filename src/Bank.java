@@ -1,7 +1,10 @@
 import java.util.ArrayList;
 
+
+
 public class Bank {
     private ArrayList<Account> accounts;
+
 
     public Bank() {
         accounts = new ArrayList<>();
@@ -21,24 +24,66 @@ public class Bank {
         return null;
     }
 
-    public void transferMoney(int senderAccountNumber, int reciverAccountNumber, double amount) {
+    public void transferMoney(int senderAccountNumber, int receiverAccountNumber, double amount) {
         Account sender = findAccount(senderAccountNumber);
-        Account reciver = findAccount(reciverAccountNumber);
-        if(sender==null || reciver == null){
+        Account receiver = findAccount(receiverAccountNumber);
+        if(sender==null || receiver == null){
             System.out.println("Invalid AccountNumber ");
 
         }
         else {
             boolean successful = sender.withDrawl(amount);
             if(successful){
-                reciver.deposit(amount);
+                receiver.deposit(amount);
                 System.out.println("Transfer successful");
+                Transaction transactionobj3 = new Transaction("Transfer", amount, "Money Transfer'ed");
+
+
+
             }
             else {
                 System.out.println("Transfer Fail");
             }
         }
 
+
+    }
+    public void transactionHistory(int accountNumber){
+        Account account = findAccount(accountNumber);
+
+        if(account== null){
+            System.out.println("invalid accountNumber");
+        }
+        else {
+            ArrayList<Transaction> history = account.getTransactionHistory();
+            for (int i = 0; i < history.size(); i++) {
+               Transaction transaction  = history.get(i);
+                System.out.println(transaction);
+
+            }
+
+
+        }
+
+    }
+    public boolean  authentification(int accountNumber,long pin){
+        Account userAccount = findAccount(accountNumber);
+
+        if(userAccount==null){
+            return false;
+        }
+        else {
+            boolean successful = userAccount.verifyPin(pin);
+            if(successful){
+                System.out.println("Authentification pass");
+                return true;
+            }
+            else {
+                System.out.println("Authentification fail");
+                return false;
+            }
+
+        }
 
     }
 }
